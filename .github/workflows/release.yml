@@ -1,0 +1,31 @@
+name: Release Plugin Bundle
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run check
+      - name: Stage plugin bundle
+        run: |
+          mkdir -p stage/codex-director
+          cp -r plugin.json mcp_config.json hooks.json README.md README.zh-CN.md LICENSE assets rules skills dist stage/codex-director/
+          (cd stage && zip -r ../codex-director-${GITHUB_REF_NAME}.zip codex-director)
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: codex-director-${GITHUB_REF_NAME}.zip
+          generate_release_notes: true

@@ -1,0 +1,21 @@
+{
+  "name": "codex-director",
+  "displayName": "Codex Director",
+  "version": "0.1.0",
+  "author": {
+    "name": "Dr-zha",
+    "url": "https://github.com/Dr-zha"
+  },
+  "homepage": "https://github.com/Dr-zha/codex-director",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dr-zha/codex-director.git"
+  },
+  "description": "Dual-brain Antigravity plugin: Gemini acts as your human-facing Creative Director, Aesthetic Lead, and QA Reviewer while OpenAI Codex executes heavy engineering tasks asynchronously via codex app-server — with smart auto-triage, CC Switch / third-party relay support, write-lock & git worktree safety, and a live side-pane monitoring dashboard.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check Codex health and show the active CC Switch / provider setup",
+    "Design a polished web app with me, delegate the heavy engineering to Codex, and review the visual result",
+    "Open the Codex Studio side-pane dashboard to monitor active runs and approvals"
+  ]
+}

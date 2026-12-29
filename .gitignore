@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+tmp/
+.tmp/
+*.local.json
+.codex-director-data/
+web/dist/
+# Note: dist/ is gitignored during source dev or committed/packaged by Release CI.
+# Keep dist/ ignored in git working tree; GitHub Release workflow ships prebuilt dist/.
+dist/
